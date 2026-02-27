@@ -1,0 +1,191 @@
+================================================================================
+  📋 LISTE COMPLÈTE DES IMAGES REQUISES POUR LE SITE DORIAN
+================================================================================
+
+DOSSIER: ./images/
+
+================================================================================
+  1. IMAGES POUR LE CAROUSEL (12 images)
+================================================================================
+Localisation: Dans le dossier ./images/
+Format: JPG
+Noms: 1.jpg, 2.jpg, 3.jpg, 4.jpg, 5.jpg, 6.jpg, 7.jpg, 8.jpg, 9.jpg, 10.jpg, 11.jpg, 12.jpg
+Utilisation: Galerie principale - défilement d'images jolies/légende
+
+================================================================================
+  2. IMAGES POUR LE JEUX PONG (3 images PNG)
+================================================================================
+./images/dorian_head.png
+  - Utilisé comme: Sprite de la balle de pong (tête de Dorian)
+  - Format: PNG Transparent
+  - Taille recommandée: 60-80px
+
+./images/baguette.png
+  - Utilisé comme: Sprite des raquettes de pong (skin par défaut)
+  - Format: PNG Transparent
+  - Taille recommandée: 30x100px (raquette)
+
+./images/neon_paddle.png
+  - Utilisé comme: Skin de raquette (mode Néon)
+  - Format: PNG Transparent
+  - Taille recommandée: 30x100px
+
+./images/gold_paddle.png
+  - Utilisé comme: Skin de raquette (mode Or)
+  - Format: PNG Transparent
+  - Taille recommandée: 30x100px
+
+================================================================================
+  3. IMAGES FOU BOUTIQUE SHOP (10 produits PNG)
+================================================================================
+./images/product_bottle.png
+  - Utilisé comme: Eau bénite par Dorian
+  
+./images/product_socks.png
+  - Utilisé comme: Chaussettes officielles
+
+./images/product_coffee.png
+  - Utilisé comme: Café Cosmique
+
+./images/product_hoodie.png
+  - Utilisé comme: Hoodie 100% Légende
+
+./images/product_headphones.png
+  - Utilisé comme: Casque Ultra Instinct
+
+./images/product_ring.png
+  - Utilisé comme: Anneau du Pouvoir Dorian
+
+./images/product_poster.png
+  - Utilisé comme: Poster Iconic
+
+./images/product_badge.png
+  - Utilisé comme: Badge Fan Club
+
+./images/product_confetti.png
+  - Utilisé comme: Pack Confettis x1000
+
+Format recommandé: PNG (pour produits colorés)
+Taille recommandée: 300x300px minimum
+
+================================================================================
+  4. IMAGES NFT (1 GIF animé)
+================================================================================
+./images/nft_dorian.gif
+  - Utilisé comme: NFT animé de Dorian (2 versions utilisent la même)
+  - Format: GIF animé
+  - Taille recommandée: 300x300px
+  - Animation: Scintillement, lumière, effet légendaire
+
+================================================================================
+  5. IMAGES POUR MODE CHAOS (8 GIFs)
+================================================================================
+./images/gif1.gif
+./images/gif2.gif
+./images/gif3.gif
+./images/gif4.gif
+./images/gif5.gif
+./images/gif6.gif
+./images/gif7.gif
+./images/gif8.gif
+
+Utilisé comme: GIFs apparaissent aléatoirement en mode Chaos
+Format: GIF animé
+Taille: 50x50px à 200x200px (varie)
+Contenu suggestions: Memes, éléments drôles, baguettes animées, confettis, etc.
+
+================================================================================
+  RÉSUMÉ DES FICHIERS À CRÉER/AJOUTER
+================================================================================
+
+TOTAL: 32 fichiers image
+
+Répartition:
+- 12 images JPG      (Carousel galerie)
+- 4 images PNG       (Pong sprites)
+- 10 images PNG      (Produits boutique)
+- 1 image GIF        (NFT)
+- 8 images GIF       (Chaos mode)
+
+================================================================================
+  ✅ REMARQUES IMPORTANTES
+================================================================================
+
+✓ Tous les chemins sont RELATIFS au dossier ./test/
+✓ Les images se mettent dans: ./test/images/
+✓ Les formats PNG doivent avoir un fond transparent
+✓ Les GIFs doivent être optimisés (pas trop lourd)
+✓ Les dimensions peuvent être adaptées selon le design
+✓ Les images manquantes affichent un dégradé de fallback rose/cyan
+
+================================================================================
+  💡 ASTUCES POUR CRÉER LES IMAGES
+================================================================================
+
+1. CAROUSEL (1-12.jpg):
+   - Peut être des photos de vous, des paysages, du gaming, etc.
+   - Format paysage 16:9 ou carré
+   - Entre 500-1200px de largeur
+
+2. PONG SPRITES:
+   - dorian_head.png: Téléchargez une photo de Dorian sans fond
+   - baguette.png: Image d'une baguette ou simple forme
+   - Les raquettes (neon/gold): Variante colorées de baguette
+
+3. PRODUITS BOUTIQUE:
+   - Peut être des emojis/dessins simples
+   - Ou des photos stylisées avec filters
+   - Fond transparent recommandé
+
+4. NFT ANIMATED:
+   - GIF scintillant avec effet lumière
+   - Peut utiliser des outils online: ezgif.com
+
+5. CHAOS GIFS:
+   - N'importe quel GIF amusant
+   - Source: giphy.com, tenor.com
+   - Redimensionner à ~100-150px
+
+================================================================================
+  🎯 STRUCTURE FINALE DU DOSSIER TEST
+================================================================================
+
+test/
+├── index.html
+├── script.js
+├── style.css
+├── IMAGES_REQUISES.txt (ce fichier)
+└── images/
+    ├── 1.jpg
+    ├── 2.jpg
+    ├── ... (jusqu'à 12.jpg)
+    ├── dorian_head.png
+    ├── baguette.png
+    ├── neon_paddle.png
+    ├── gold_paddle.png
+    ├── product_bottle.png
+    ├── product_socks.png
+    ├── product_coffee.png
+    ├── product_hoodie.png
+    ├── product_headphones.png
+    ├── product_ring.png
+    ├── product_poster.png
+    ├── product_badge.png
+    ├── product_confetti.png
+    ├── nft_dorian.gif
+    ├── gif1.gif
+    ├── gif2.gif
+    ├── ... (jusqu'à gif8.gif)
+    └── sounds/ (Optionnel - pour les sons)
+
+================================================================================
+  ⚠️ LE CODE N'A PAS ÉTÉ CHANGÉ - CETTE LISTE EST À TITRE INFORMATIF
+================================================================================
+
+Tous les chemins et références dans le code sont CORRECTS.
+Il faut simplement ajouter les images manquantes pour que le site fonctionne
+à 100% avec les visuels.
+
+Si les images manquent, le site affichera des dégradés de fallback.
+
+================================================================================

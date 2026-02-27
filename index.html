@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dorian — Le Site Anniversaire Ultra-Troll</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="robots" content="noindex">
+</head>
+<body id="bodyRoot" class="ready neon-bg">
+
+  <!-- ======================================================
+       INDEX.HTML — VERSION AMÉLIORÉE
+       Contient TOUT : intro, pong (modes, power-ups, skins),
+       carousel 3D, fake wiki, géné compl., mode chaos,
+       quiz, timeline, météo selon humeur, boss final,
+       boutique fake, NFT fake, fake docu, map d'influence,
+       générateur de mèmes, Konami + mini-jeux, confettis,
+       radio, compteur admirateurs, 1000 confettis, page 404,
+       easter eggs clavier, Matrix, rétro Win98, Super Saiyan,
+       et pleins d'autres absurdités.
+       ====================================================== -->
+
+  <!-- CINEMATIC INTRO -->
+  <section id="introScreen" class="screen intro active">
+    <canvas id="introCinematic" class="cinema-canvas" aria-hidden="true"></canvas>
+    <div class="intro-text" role="dialog" aria-label="Intro dramatique">
+      <h1 class="dramatic glitch">Un événement historique approche…</h1>
+      <p class="lead">Préparez-vous à entrer dans la légende de <span class="dorian-name">Dorian</span></p>
+
+      <div id="countdown" class="countdown" aria-hidden="false">
+        <div class="timebox"><span id="cd-days">00</span><small>Jours</small></div>
+        <div class="timebox"><span id="cd-hours">00</span><small>Heures</small></div>
+        <div class="timebox"><span id="cd-minutes">00</span><small>Minutes</small></div>
+        <div class="timebox"><span id="cd-seconds">00</span><small>Secondes</small></div>
+      </div>
+
+      <div class="intro-actions">
+        <button id="enterLegend" class="btn big neon">Accéder au meilleur site du monde</button>
+        <button id="enterLegendExplode" class="btn danger">Accéder au site aussi</button>
+        <button id="skipIntro" class="btn ghost small">Jamais 2 sans 3 donc encore un bouton</button>
+      </div>
+      <audio id="introMusic" loop preload="auto">
+        <source src="./sounds/orchestral_full_loop.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </section>
+
+
+
+  <!-- NAV -->
+  <nav id="mainNav" class="nav neon">
+    <div class="nav-left">
+      <a href="#home" class="logo">Dorian <span class="tiny">| Légende</span></a>
+      <button id="toggleDark" class="btn micro">Mode Dark Ridicule</button>
+      <button id="retroWin" class="btn micro">Win98</button>
+    </div>
+    <div class="nav-right">
+      <button class="btn micro" data-scroll="#pongSection">Pong</button>
+      <button class="btn micro" data-scroll="#carouselSection">Galerie</button>
+      <button class="btn micro" data-scroll="#wikiSection">Wikipédia</button>
+      <button class="btn micro" data-scroll="#bioSection">Bio</button>
+      <button class="btn micro" data-scroll="#fanClubSection">Fan Club</button>
+      <button class="btn micro" id="secretChaos">Mode Chaos (secret)</button>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+
+    <!-- HOME / HERO -->
+    <header id="home" class="hero screen">
+      <div class="hero-inner">
+        <h2>Fête d'anniversaire : <span class="dorian-name">Dorian Touron</span></h2>
+        <p>24/02/2007 — Préparez-vous a un site un peu louche (très beaucoup).</p>
+        <div class="hero-actions">
+          <button class="btn big neon" data-scroll="#generators">Commencer</button>
+          <button class="btn" id="btnSecretMode">Mode Secret (tah la 007) </button>
+        </div>
+      </div>
+      <canvas id="heroParticles" class="particles" aria-hidden="true"></canvas>
+    </header>
+
+    <!-- PONG SECTION -->
+    <section id="pongSection" class="screen pong-section">
+      <header class="section-header">
+        <h2>Pong — Duel pour la Gloire (avec power-ups, skins, modes)</h2>
+        <p class="muted"> Soit doué et inshala ça passe.</p>
+      </header>
+
+      <div class="pong-controls-top">
+        <label>Mode :
+          <select id="pongMode" class="select">
+            <option value="pvai">Joueur vs IA</option>
+            <option value="pvp">Joueur vs Joueur</option>
+          </select>
+        </label>
+ 
+        <label>Skin raquette :
+          <select id="paddleSkin">
+            <option value="baguette">Baguette</option>
+            <option value="neon">Néon</option>
+            <option value="gold">Or</option>
+          </select>
+        </label>
+
+        <label>Power-ups :
+          <select id="powerUps">
+            <option value="on">Activés</option>
+            <option value="off">Désactivés</option>
+          </select>
+        </label>
+
+        <label><input type="checkbox" id="nightDisco"> Mode nuit disco</label>
+        <label><input type="checkbox" id="invertGravityPong"> Gravité inversée</label>
+
+        <button id="startPong" class="btn">Lancer le match</button>
+        <button id="resetPong" class="btn ghost">Réinitialiser</button>
+        <button id="toggleUltra" class="btn danger">Activer Ultra Instinct</button>
+      </div>
+
+      <div class="pong-wrap">
+        <div class="scoreboard">
+          <div class="score left"><span id="score-left">0</span><small>Dorian le GOAT</small></div>
+          <div class="score right"><span id="score-right">0</span><small>Le reste du monde</small></div>
+        </div>
+
+        <canvas id="pongCanvas" width="1000" height="600" class="pong-canvas" role="application" aria-label="Jeu Pong"></canvas>
+
+        <div class="pong-bottom-controls">
+          <button id="btnRage" class="btn">Mode Rage</button>
+          <button id="btnCloneBall" class="btn">Clone de balle (power-up)</button>
+          <button id="btnMiniPaddle" class="btn">Mini-raquette</button>
+        </div>
+      </div>
+
+      <!-- images used by canvas -->
+      <img id="dorianHeadImg" src="./images/dorian_head.png" alt="dorian head" style="display:none;" />
+      <img id="baguetteImg" src="./images/baguette.png" alt="baguette" style="display:none;" />
+      <img id="neonPaddleImg" src="./images/neon_paddle.png" alt="neon paddle" style="display:none;" />
+      <img id="goldPaddleImg" src="./images/gold_paddle.png" alt="gold paddle" style="display:none;" />
+    </section>
+
+    <!-- CAROUSEL SIMPLE ET JOLI -->
+    <section id="carouselSection" class="screen carousel-section">
+      <header class="section-header">
+        <h2>🖼️ Compilation des photos les plus goatesque du Goat en personne</h2>
+        <p class="muted">Images qui tourne dans le vide vide vide</p>
+      </header>
+
+      <div class="simple-carousel-wrapper">
+        <div class="simple-carousel-container">
+          <div id="simpleCarousel" class="simple-carousel">
+            <!-- Images auto-générées par script -->
+          </div>
+        </div>
+        
+        <div class="carousel-nav-buttons">
+          <button id="carouselPrev" class="btn">◀ Précédent</button>
+          <button id="carouselPlayPause" class="btn">⏸ Pause</button>
+          <button id="carouselNext" class="btn">Suivant ▶</button>
+        </div>
+        
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <!-- FAKE WIKIPEDIA -->
+    <section id="wikiSection" class="screen wiki-section">
+      <header class="section-header">
+        <h2>Wikipédia — Article (Vrai très vrai 100% véridique, source tkt frère & Épique)</h2>
+      </header>
+
+      <article class="wiki" role="article">
+        <h3 class="mw-title">Dossier : Dorian Tout rond</h3>
+        <p class="lead">Nom : <strong>Dorian Mathieu Hugue Hugo Ryan Pierre Lucas Nathan Gabriel Louis Jules Arthur Adam Noah Ethan Sacha Paul Tom Maxime Antoine Baptiste Samuel Mathis Théo Raphaël Yanis Maël Eliott Aaron Léo Enzo Axel Martin Clément Romain Valentin Tristan Quentin Damien Alexandre Benjamin Nicolas Victor Simon Adrien Oscar Malo Robin Noé Gaspard Esteban Loan Ilyan Kais Naël Timeo Diego Mathéo Nolan Liam Tiago Sasha Corentin Florian Rémi Thibault Julien Kevin Dylan Mohamed Amine Sami Karim Nabil Youssef Bilal Imran Sofiane Mehdi Ismaël Touron</strong> — Né le <strong>24 février 2007</strong>.</p>
+
+        <h4>Exploit légendaire</h4>
+        <p>Il a, selon des sources douteuses, influencé les chinois pour lancer le covid et il serait potentiellement un kryptonien venu soutenir Donald Trump.</p>
+
+        <h4>Records mondiaux</h4>
+        <ul>
+          <li>Swag index : 999/100</li>
+          <li>Nombre de canard dans la chambres générés : >∞</li>
+        </ul>
+
+        <h4>Influence sur l'humanité</h4>
+        <p>Sa simple présence galvanise les troupes sur brawl stars.</p>
+
+        <h4>Popularité mondiale </h4>
+        <canvas id="popGraph" width="900" height="320" aria-label="Graphique Popularité"></canvas>
+
+        <blockquote class="citation">« Sa légende a réécrit plusieurs manuels de bonne conduite en conduisant. »</blockquote>
+
+        <div class="wiki-extra">
+          <p><strong>Prix Nobel :</strong> Prix Nobel d'Harmonica, Prix Nobel d'Electro Sorcellerie, Grand winner nobel +++ Premium du PFS : Principe Fondamental de la STATIQUEEE (2002) —.</p>
+          <p><strong>Théorie :</strong> Théorie de Dorian — Derrière chaque coupure de courant, il y as des ciseaux.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- GENERATOR & MEMES & FAUX DOC -->
+    <section id="generators" class="screen generators-section">
+      <header class="section-header"><h2>Générateurs & Nulités</h2></header>
+
+      <div class="generator-grid">
+        <div class="generator-block">
+          <h3>Générateur de compliments absurdes</h3>
+          <div id="complimentBox" class="compliment-box">Clique pour un fait incroyable.</div>
+          <div class="gen-controls">
+            <button id="genFact" class="btn big">Générer un fait incroyable sur Dorian</button>
+            <button id="genSoundFact" class="btn ghost">Générer + Son</button>
+            <button id="genFactMassive" class="btn danger" style="margin-top: 8px;">🔥 FAIT ULTRA TRASHHHHHH 🔥</button>
+          </div>
+        </div>
+
+        <div class="generator-block">
+          <h3>Bande-annonce Netflix</h3>
+          <p>"Dorian : The Origin" (trailer mock)</p>
+          <button id="playTrailer" class="btn neon">Regarder la bande-annonce</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Simulateur NFT & Boutique d'influenceur (arnaque frr)</h3>
+          <div class="nft-preview">
+            <img id="nftPreviewImg" src="./images/nft_dorian.gif" alt="NFT Dorian" />
+            <button id="mintFakeNFT" class="btn">Minter NFT</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MODE CHAOS -->
+    <section id="chaos" class="screen chaos-section">
+      <header class="section-header"><h2>Mode Chaos — Appuyez si vous osez</h2></header>
+
+      <div class="chaos-controls">
+        <button id="activateChaos" class="btn danger">Activer Mode Chaos</button>
+        <button id="randomizeColors" class="btn">Changer les couleurs aléatoirement</button>
+        <button id="flipGravity" class="btn">Inverser la gravité</button>
+        <button id="addGIFs" class="btn">Ajouter GIFs partout</button>
+        <button id="comicSans" class="btn">Forcer Comic Sans</button>
+        <button id="matrixMode" class="btn">Mode Matrix</button>
+        <button class="btn" onclick="window.activateHackScreen && window.activateHackScreen()">VRAAAAAAAAAAAAAAAAI Hacking</button>
+        <button class="btn" onclick="window.activateApocalypse && window.activateApocalypse()">Apocalypse</button>
+        <button class="btn" onclick="window.activateVHS && window.activateVHS()">Effet VHS</button>
+        <button class="btn" onclick="window.activateCyberpunk && window.activateCyberpunk()">Mode Cyberpunk</button>
+        <button class="btn" onclick="window.becomeConstellation && window.becomeConstellation()">Devenir Constellation</button>
+        <button class="btn" onclick="window.activateFPSMode && window.activateFPSMode()">Mode FPS Secret</button>
+      </div>
+      <p class="muted">Le chaos peut déclencher musique épique, pluie de baguettes, texte rebondissant, et bien d'autres absurdités.</p>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizSection" class="screen quiz-section">
+      <header class="section-header"><h2>Test de pureté — version Dorian (Trash Edition)</h2></header>
+      <form id="dorianQuiz" class="quiz-form">
+        <ol>
+          <li>As-tu déjà battu Dorian à Mario Party ?<div><label><input type="radio" name="q1" value="yes"> Oui</label><label><input type="radio" name="q1" value="no"> Non (honnête)</label></div></li>
+          <li>Penses-tu pouvoir le battre au Pong ?<div><label><input type="radio" name="q2" value="yes"> Oui (pauvre naif)</label><label><input type="radio" name="q2" value="no"> Non, c'est impossible</label></div></li>
+          <li>As-tu son niveau de swag ?<div><label><input type="radio" name="q3" value="yes"> Oui</label><label><input type="radio" name="q3" value="no"> Personne ne peut</label></div></li>
+          <li>As-tu déjà plié une chaise longue avec ton regard ?<div><label><input type="radio" name="q4" value="yes"> Oui, bien sûr</label><label><input type="radio" name="q4" value="no"> Non, c'est magique</label></div></li>
+          <li>Peux-tu télécharger la fibre avec tes dents ?<div><label><input type="radio" name="q5" value="yes"> Bien sûr!</label><label><input type="radio" name="q5" value="no"> Seulement Dorian</label></div></li>
+          <li>As-tu créé la foudre en cours de physique ?<div><label><input type="radio" name="q6" value="yes"> Oui</label><label><input type="radio" name="q6" value="no"> Non, c'est réservé à Dorian</label></div></li>
+          <li>Niveau de domination du WiFi sans recharge ?<div><label><input type="radio" name="q7" value="yes"> Maximum</label><label><input type="radio" name="q7" value="no"> Zéro, je lui laisse la victoire</label></div></li>
+          <li>As-tu des records mondiaux avant le petit-déj ?<div><label><input type="radio" name="q8" value="yes"> 10,000+</label><label><input type="radio" name="q8" value="no"> Non, juste après</label></div></li>
+          <li>Combien de fois as-tu sauvé l'algorithme avec ton swag ?<div><label><input type="radio" name="q9" value="yes"> Tous les jours</label><label><input type="radio" name="q9" value="no"> Laisse ça à Dorian</label></div></li>
+          <li>Es-tu capable de créer une constellation à ton image ?<div><label><input type="radio" name="q10" value="yes"> J'ai déjà 3 constellations</label><label><input type="radio" name="q10" value="no"> Seulement lui</label></div></li>
+        </ol>
+        <div class="quiz-actions">
+          <button type="button" id="submitQuiz" class="btn">Voir le résultat ridicule</button>
+          <div id="quizResult" class="quiz-result" style="display:none;"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timelineSection" class="screen timeline-section">
+      <header class="section-header"><h2>Timeline — Vie de la légende</h2></header>
+      <div class="timeline-wrap" id="timelineWrap">
+        <div class="event" data-year="2007"><h3>2007</h3><p>Naissance d'une légende</p></div>
+        <div class="event" data-year="2010"><h3>2010</h3><p>Première victoire au goûter</p></div>
+        <div class="event" data-year="2020"><h3>2020</h3><p>Domination mondiale</p></div>
+        <div class="event" data-year="2024"><h3>2024</h3><p>Toujours plus fort</p></div>
+        <div class="event" data-year="2026"><h3>2026</h3><p>Expansion intergalactique</p></div>
+      </div>
+    </section>
+
+    <!-- METEO AMÉLIORÉE -->
+    <section id="weatherSection" class="screen weather-section">
+      <header class="section-header"><h2>Météo mondiale basée sur son humeur 🌍</h2></header>
+      <div class="weather-wrap">
+        <div id="moodStatus" class="mood-status">
+          <h3>Humeur actuelle : <span id="moodPercent">98%</span> swag ✨</h3>
+          <p>Température de charisme : <span id="charismaTemp">42°C</span> 🔥</p>
+          <p>Conditions mondiales : <span id="weatherCondition">Soleil Chocapik</span></p>
+          <div class="weather-stats">
+            <div class="weather-stat">
+              <span class="stat-label">Rayon de d-influence :</span>
+              <div class="stat-bar"><div id="influenceFill" class="stat-fill"></div></div>
+              <span id="influencePercent">99.9%</span>
+            </div>
+            <div class="weather-stat">
+              <span class="stat-label">Respect universel :</span>
+              <div class="stat-bar"><div id="respectFill" class="stat-fill"></div></div>
+              <span>100%</span>
+            </div>
+            <div class="weather-stat">
+              <span class="stat-label">Domination Pong :</span>
+              <div class="stat-bar"><div id="pongFill" class="stat-fill"></div></div>
+              <span>95%</span>
+            </div>
+          </div>
+          <canvas id="influenceMap" width="900" height="240" aria-label="Carte d'influence"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAKE DOCUMENTAIRE -->
+    <section id="docuSection" class="screen docu-section">
+      <header class="section-header"><h2> Documentaire : "Dorian : The Origin"</h2></header>
+      <div class="docu-wrap">
+        <p>Une bande-annonce épique, naration dramatique (texte & audio), et images truquées.</p>
+        <button id="playDocu" class="btn big">Lancer le documentaire</button>
+      </div>
+    </section>
+
+    <!-- CARTE D'IDENTITÉ -->
+    <section id="idCardsSection" class="screen generators-section">
+      <header class="section-header"><h2>📇 Carte d'Identité Officielle</h2></header>
+      <div class="id-card-container">
+        <div class="id-card">
+          <div class="id-header">CARTE D'IDENTITÉ OFFICIELLE</div>
+          <div class="id-photo">
+            <img src="./images/dorian_head.png" alt="Photo Dorian">
+          </div>
+          <div class="id-content">
+            <p><strong>NOM :</strong> Dorian Mathieu Hugue Hugo Ryan Pierre Lucas Nathan Gabriel Louis Jules Arthur Adam Noah Ethan Sacha Paul Tom Maxime Antoine Baptiste Samuel Mathis Théo Raphaël Yanis Maël Eliott Aaron Léo Enzo Axel Martin Clément Romain Valentin Tristan Quentin Damien Alexandre Benjamin Nicolas Victor Simon Adrien Oscar Malo Robin Noé Gaspard Esteban Loan Ilyan Kais Naël Timeo Diego Mathéo Nolan Liam Tiago Sasha Corentin Florian Rémi Thibault Julien Kevin Dylan Mohamed Amine Sami Karim Nabil Youssef Bilal Imran Sofiane Mehdi Ismaël Touron</p>
+            <p><strong>DATE DE NAISSANCE :</strong> 24/02/2007 (Poisson cosmique)</p>
+            <p><strong>LIEU DE NAISSANCE :</strong> Terre du swag 🌍</p>
+            <p><strong>NATIONALITÉ :</strong> Universelle (tout l'univers lui appartient)</p>
+            <p><strong>TAILLE :</strong> Immensurable (plus de 35m)</p>
+            <p><strong>YEUX :</strong> Bleus légendaires</p>
+            <p><strong>SIGNES DISTINCTIFS :</strong> Aura de légende, aura infini</p>
+            <p><strong>COMPÉTENCES SPÉCIALES :</strong> Cassage de Clavicule, Confettis, Skills brawl stars, Maîtrise du silence, Skills en vélo</p>
+            <p><strong>VALIDITÉ :</strong> ∞ (Éternelle)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIOGRAPHIE -->
+    <section id="bioSection" class="screen wiki-section">
+      <header class="section-header"><h2>📖 Biographie Officielle de Dorian</h2></header>
+      <article class="wiki bio-article">
+        <h3>Dorian Touron — La Légende Vivante</h3>
+        
+        <h4>🎂 Les Débuts Cosmiques</h4>
+        <p>Dorian Touron est né le 24 février 2007 sous une pluie de confettis cosmiques. À peine sorti de l'hôpital, il a immédiatement établi 47 records mondiaux et découvert une nouvelle branche des mathématiques et établi la paix dans le monde. À 6 ans, il a déjà obtenu son doctorat en Swagologie Avancée.</p>
+
+        <h4>🏆 Exploits Légendaires</h4>
+        <ul>
+          <li>✨ Inventé le silence absolu en 2010</li>
+          <li>✨ Gagné contre le WiFi sans recharges</li>
+          <li>✨ Plié une chaise longue avec son regard</li>
+          <li>✨ Téléchargé la fibre avec ses dents</li>
+          <li>✨ Battu l'algorithme au Pong</li>
+          <li>✨ Créé une constellation à son image</li>
+          <li>✨ Établi 10,000+ records mondiaux avant son petit-déjeuner</li>
+          <li>✨ Devenu virologiste par amitié</li>
+        </ul>
+
+        <h4>🎖️ Récompenses & Distinctions</h4>
+        <ul>
+          <li>🥇 Nobel de Légenditude (1907, 1908, 1909, 1910, 1911, 1912, 1913, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1924, 1925, 1926, 1927, 1928, 1929, 1930, 1931, 1932, 1933, 1934, 1935, 1936, 1937, 1938, 1939, 1940, 1941, 1942, 1943, 1944, 1945, 1946, 1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026...)</li>
+          <li>🎬 Oscar pour sa performance en tant que lui-même</li>
+          <li>🎮 Hall of Fame du Gaming intergalactique</li>
+          <li>💎 Diamant Platonium Dorian</li>
+          <li>👑 Roi incontesté du Swag Cosmique</li>
+        </ul>
+
+        <h4>📊 Théorie Scientifique</h4>
+        <p>La <strong>Théorie Dorienne de l'Excellence Absolue</strong> explique comment une seule personne peut surpasser simultanément tous les défis connus et inconnus. Cette théorie est basée sur des données scientifiques non vérifiées mais indubitablement vraies.</p>
+
+        <h4>💬 Citations Inspirantes</h4>
+        <blockquote class="citation">
+          « Quand je joue à Mario Party j'essaie de perdre pour que mes amis ai une chance de gagner mais ma chance est supérieur à leurs skills donc je gagne quand même. »<br>
+          <strong>— Dorian Touron</strong>
+        </blockquote>
+      </article>
+    </section>
+
+    <!-- INFLUENCE MONDIALE -->
+    <section id="influenceSection" class="screen wiki-section">
+      <header class="section-header"><h2>🌍 Influence Mondiale de Dorian</h2></header>
+      <article class="wiki influence-article">
+        <h3>Domination Planétaire & Universelle</h3>
+
+        <h4>📊 Statistiques d'Influence</h4>
+        <div class="influence-stats">
+          <div class="influence-stat">
+            <div class="influence-label">Influence Globale</div>
+            <div class="influence-bar"><div class="influence-fill" style="width: 99.9%"></div></div>
+            <div class="influence-value">99.9%</div>
+          </div>
+          <div class="influence-stat">
+            <div class="influence-label">Respect Universel</div>
+            <div class="influence-bar"><div class="influence-fill" style="width: 100%"></div></div>
+            <div class="influence-value">100%</div>
+          </div>
+          <div class="influence-stat">
+            <div class="influence-label">Domination Pong</div>
+            <div class="influence-bar"><div class="influence-fill" style="width: 95%"></div></div>
+            <div class="influence-value">95%</div>
+          </div>
+          <div class="influence-stat">
+            <div class="influence-label">Niveau de Swag</div>
+            <div class="influence-bar"><div class="influence-fill" style="width: 99%"></div></div>
+            <div class="influence-value">99%</div>
+          </div>
+        </div>
+
+        <h4>🗺️ Zones d'Influence</h4>
+        <ul>
+          <li>🌎 Amérique Nord : Dorian a découvert l'Amérique</li>
+          <li>🌏 Asie : Dorian a envahi la Russie à l'aide de son armée de canards, libérant toute la Russie de l'influence de Staline</li>
+          <li>🌍 Afrique : Dorian a aboli l'esclavage</li>
+          <li>🌍 Europe : Vénérer pour tout les peuples</li>
+          <li>🪐 Espace : Gourou de Secte</li>
+        </ul>
+
+        <h4>💫 Impact Culturel</h4>
+        <p>Dorain est une inspiration pour les plus jeunes grâce à ses nombreux exploits, il a la capacité de faire des sauts de plusieurs mètres de haut avec son vélo même s'il ne faut pas qu'il sous-estime les bosses de 10 cm de haut qui peuvent lui coûter une clavicule. Il a également surpris ses professeurs en obtenant le bac haut les mains.</p>
+
+        <h4>🎯 Objectifs Futurs</h4>
+        <ul>
+          <li>✅ Conquête de Mars</li>
+          <li>✅ Création d'une nouvelle galaxie "Dorian Galaxy"</li>
+          <li>✅ Sauver le monde des mechants chauvet</li>
+          <li>✅ Réécrire tous les livres d'histoire</li>
+          <li>✅ Avoir le bac</li>
+          <li>✅ Passer Pro en ranked</li>
+          <li>✅ Créée la plus grande armée de canard au monde</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- FAN CLUB OFFICIEL -->
+    <section id="fanClubSection" class="screen generators-section">
+      <header class="section-header"><h2>🎭 Fan Club Officiel — Témoignages en Direct</h2></header>
+      <div class="fan-club-container">
+        <p class="fan-club-intro">Les admirateurs du monde entier partagent leurs pensées sur la légende vivante...</p>
+        <div class="fan-comments-scroll">
+          <div class="fan-comment">
+            <span class="fan-name">Anonymous 1</span>
+            <span class="fan-text">Trop beau! 🔥</span>
+          </div>
+          <div class="fan-comment">
+            <span class="fan-name">Gaming Pro</span>
+            <span class="fan-text">Meilleur joueur de BRAWL STARS ever! 🎮</span>
+          </div>
+          <div class="fan-comment">
+            <span class="fan-name">Fan Devoté</span>
+            <span class="fan-text">Je ne mérite pas de le rencontrer 😭</span>
+          </div>
+          <div class="fan-comment">
+            <span class="fan-name">Fan Anonyme</span>
+            <span class="fan-text">Mon héros! ✨</span>
+          </div>
+          <div class="fan-comment">
+            <span class="fan-name">Critics</span>
+            <span class="fan-text">Incontournable! 🌟</span>
+          </div>
+          <div class="fan-comment">
+            <span class="fan-name">Histoire</span>
+            <span class="fan-text">Légende vivante 👑</span>
+          </div>
+          <div class="fan-comment">
+            <span class="fan-name">Swag Master</span>
+            <span class="fan-text">Le plus cool de tous les temps!! 😎</span>
+          </div>
+          <div class="fan-comment">
+            <span class="fan-name">Dream Fan</span>
+            <span class="fan-text">Je veux devenir comme lui!! 🚀</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP & NFT & RADIO -->
+    <section id="shopSection" class="screen shop-section">
+      <header class="section-header"><h2>Boutique officielle  & NFT de légende</h2></header>
+      <div class="shop-grid">
+        <article class="product">
+          <video src="./images/product_bottle.mp4" controls autoplay muted loop style="width: 100%; height: 280px; object-fit: cover; border-radius: 8px;"></video>
+          <h4>Eau bénite par Dorian</h4>
+          <p>Prix : 999 DorianCoin</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <img src="./images/product_socks.png" alt="Chaussettes">
+          <h4>Chaussettes officielles du GOAT</h4>
+          <p>Confort instantané</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <img src="./images/product_réveil.png" alt="Café">
+          <h4>Le réveil "Réveil Cosmique"</h4>
+          <p>Vous donne le swag de Dorian pendant 5 minutes</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <img src="./images/product_hoodie.png" alt="Hoodie">
+          <h4>Hoodie 100% Légende</h4>
+          <p>Attire les admirateurs automatiquement</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <img src="./images/10.jpg" alt="Casque">
+          <h4>Cheveux de Saiyan "Ultra Instinct"</h4>
+          <p>Ptn la quantité de gel frr</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <img src="./images/product_ring.jpg" alt="Anneau">
+          <h4>Anneau du Pouvoir Dorian</h4>
+          <p>Rend invisible à l'intimidation</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <img src="./images/product_poster.png" alt="Poster">
+          <h4>Poster Iconic de Dorian</h4>
+          <p>Illumine ta chambre de légende</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <img src="./images/product_badge.png" alt="Badge">
+          <h4>Badge Fan Club Officiel</h4>
+          <p>Reconnexion instantanée mondiale</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product nft">
+          <video src="./images/nft_dorian.mp4" controls autoplay muted loop style="width: 100%; height: 280px; object-fit: cover; border-radius: 8px;"></video>
+          <h4>Vidéo Dorian Ultra HD</h4>
+          <p>Édition limitée : 1/∞</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+        <article class="product nft">
+          <video src="./images/nft_ultra.mp4" controls autoplay muted loop style="width: 100%; height: 280px; object-fit: cover; border-radius: 8px;"></video>
+          <h4>Vidéo Ultra Instinct Edition</h4>
+          <p>Légendaire et scintillant</p>
+          <button class="btn buy">Ajouter au panier</button>
+        </article>
+      </div>
+
+      <div class="counter">
+        <span id="fansCounter">0</span> admirateurs dans le monde 🌍
+      </div>
+
+      <div class="extras">
+        <button id="playRadio" class="btn neon">🎙️ Lancer Radio Dorian FM</button>
+        <div id="radioPlayer" class="radio-player">Radio: arrêtée</div>
+        <button id="btnConfettiMassive" class="btn danger">🎉 Lancer 1000 confettis</button>
+      </div>
+    </section>
+
+    <!-- BOSS FINAL -->
+    <section id="bossSection" class="screen boss-section">
+      <header class="section-header"><h2>Boss Final — Dorian Ultra Instinct</h2></header>
+
+      <div class="boss-wrap">
+        <div class="boss-ui">
+          <div class="boss-health">
+            <div class="label">Boss</div>
+            <div id="bossBar" class="bar"><div id="bossHealthFill" class="fill"></div></div>
+            <div id="bossLifeText" class="life-text">Vie restante : 100%</div>
+          </div>
+          <div class="player-health">
+            <div class="label">Vous</div>
+            <div id="playerBar" class="bar"><div id="playerHealthFill" class="fill"></div></div>
+            <div id="playerLifeText" class="life-text">Vie : 100%</div>
+          </div>
+        </div>
+
+        <canvas id="bossCanvas" width="900" height="400" class="boss-canvas" role="application"></canvas>
+
+        <div class="boss-controls">
+          <button id="startBoss" class="btn danger">Affronter le boss</button>
+          <button id="impossibleBtn" class="btn ghost">Bouton impossible à battre</button>
+          <button id="superSaiyan" class="btn">Activer Super Saiyan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRA GENERATORS & ACHIEVEMENTS -->
+    <section id="extrasSection" class="screen generators-section">
+      <header class="section-header"><h2>Générateurs Avancés & Extras</h2></header>
+      
+      <div class="generator-grid">
+        <div class="generator-block">
+          <h3>Générateur Pokémon Dorian</h3>
+          <p>Créez une carte Pokémon légendaire.</p>
+          <button class="btn" onclick="window.generateDorianCard && window.generateDorianCard();">Générer Carte Pokémon</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Prédicteur IA </h3>
+          <p>Demandez à l'IA de prédire le futur.</p>
+          <button class="btn" onclick="const pred = window.predictDorianFuture && window.predictDorianFuture(); if(pred) alert(pred);fireConfetti(80);">Prédire l'Avenir</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Chatbot Débile</h3>
+          <p>Parlez au chatbot admiratif.</p>
+          <button class="btn" onclick="const resp = window.dorianChatbot && window.dorianChatbot('msg'); if(resp) alert(resp);">Discuter avec Chatbot</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Discours Présidentiel</h3>
+          <p>Générez un discours hilarant.</p>
+          <button class="btn" onclick="const speech = window.generatePresidentialSpeech && window.generatePresidentialSpeech(); if(speech) alert(speech);">Générer Discours</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Horloge Cosmique</h3>
+          <p>Consultez l'ère actuelle.</p>
+          <button class="btn" onclick="const era = window.getDoranianEra && window.getDoranianEra(); if(era) alert(era);">L'Ère Actuelle</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Voyageur Temporel</h3>
+          <p>Voyagez à travers les années.</p>
+          <button class="btn" onclick="window.timeTravel && window.timeTravel(2050);">Voyager en 2050</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Minteuse NFT Avancée</h3>
+          <p>Crée des NFT ultimes.</p>
+          <button class="btn" onclick="window.nftMinterAdvanced && window.nftMinterAdvanced();">Minter NFT Avancé</button>
+        </div>
+
+        <div class="generator-block">
+          <h3>Compte Crypto DorianCoin</h3>
+          <p>Gagnez des DorianCoins!</p>
+          <button class="btn" onclick="const bal = window.earnDorianCoin && window.earnDorianCoin(rint(10,100)); alert('Balance: ' + bal + ' DorianCoin');">Gagner Coins</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION CITATIONS LÉGENDAIRES EN BAS -->
+    <section id="quotesSection" class="screen generators-section">
+      <header class="section-header">
+        <h2>💬 Citations Légendaires De Dorian</h2>
+        <p class="muted">Les meilleures punchlines des légendes urbaines dorianiennes...</p>
+      </header>
+      <div class="quotes-container">
+        <div class="quote-banner" style="height: auto; max-height: 700px;">
+          <div class="quote-content">
+            <!-- Citations générées par script -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DANGER BUTTON -->
+  <section id="dangerSection" class="screen danger-section" style="text-align: center; padding: 60px 20px; background: #1a1a2e; border-top: 3px solid #ff0096;">
+    <h2 style="color: #ff0096; margin-bottom: 20px;">⚠️ ATTENTION ⚠️</h2>
+    <button id="doNotClickBtn" class="btn danger" style="font-size: 24px; padding: 20px 40px; background: #ff0000; color: white; border: 3px solid #ff0000; cursor: pointer; margin: 10px;">NE PAS CLIQUER</button>
+    <button id="doNotClickBtn2" class="btn danger" style="font-size: 24px; padding: 20px 40px; background: #ff0000; color: white; border: 3px solid #ff0000; cursor: pointer; margin: 10px;">NE PAS CLIQUER</button>
+    <audio id="dangerSound" preload="auto">
+      <source src="./images/cuffinal.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="dangerSound2" preload="auto">
+      <source src="./images/frank.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+
+  <footer class="footer neon">
+    <p>© Légende de <span class="dorian-name">Dorian</span> — Site d'anniversaire troll affectueux on t'aime bbou, Alexis et Noam</p>
+  </footer>
+
+  <!-- core script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
